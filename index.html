@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gem & Andrei · March 7, 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --mocha: #b58b67;
+      --espresso: #4b2e2a;
+      --cocoa: #7a4b35;
+      --cream: #f5ede4;
+      --text-dark: #2b1c18;
+      --text-muted: #7c6455;
+      --accent: #c8a88a;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #f8eee4 0, #f4e1cf 22%, #f7efe6 50%, #f9f4ef 70%, #fcfaf8 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 16px 30px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at top left, rgba(181,139,103,0.55), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(75,46,42,0.8), transparent 60%),
+        linear-gradient(135deg, #3a211e, #261412);
+      color: var(--cream);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(245,237,228,0.18);
+      pointer-events: none;
+    }
+
+    header::before {
+      top: -140px;
+      right: -80px;
+    }
+
+    header::after {
+      bottom: -150px;
+      left: -60px;
+    }
+
+    .header-floral {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      pointer-events: none;
+      background:
+        url("floral-overlay.png") center/cover no-repeat;
+      mix-blend-mode: screen;
+    }
+
+    .logo-wrapper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 10px 22px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(245,237,228,0.5);
+      backdrop-filter: blur(10px);
+      background: rgba(0,0,0,0.18);
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-wrapper span.dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(245,237,228,0.7);
+      display: inline-block;
+      margin: 0 10px;
+    }
+
+    .wedding-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fdf7f1, #d9b697);
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(245,237,228,0.9);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      position: relative;
+      z-index: 1;
+    }
+
+    .wedding-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .names {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 2.5rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .names span.and {
+      font-size: 1.1rem;
+      opacity: 0.8;
+      margin: 0 8px;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245,237,228,0.86);
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .date-location {
+      font-size: 0.95rem;
+      color: rgba(245,237,228,0.9);
+      position: relative;
+      z-index: 1;
+    }
+
+    .date-location span {
+      display: block;
+      margin-top: 4px;
+    }
+
+    .floral-divider {
+      width: 120px;
+      margin: 18px auto 0;
+      opacity: 0.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250,246,242,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(181,139,103,0.18);
+      margin: 12px 0 26px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 6px;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    nav a:hover {
+      background: var(--espresso);
+      color: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    section {
+      margin: 32px 0;
+      padding: 26px 20px 24px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 16px 50px rgba(0,0,0,0.06);
+      border: 1px solid rgba(181,139,103,0.16);
+    }
+
+    section.alt {
+      background: linear-gradient(135deg, #f8f1ea, #f0e1d4);
+    }
+
+    h2 {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 1.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--espresso);
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: 0.94rem;
+      color: var(--text-dark);
+      margin-bottom: 7px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .grid-two.reverse {
+      grid-template-columns: minmax(0,1fr) minmax(0,1.2fr);
+    }
+
+    .card-soft {
+      background: rgba(255,255,255,0.9);
+      border-radius: 18px;
+      padding: 16px 14px;
+      border: 1px solid rgba(181,139,103,0.22);
+      box-shadow: 0 8px 26px rgba(0,0,0,0.03);
+    }
+
+    .highlight-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(181,139,103,0.1);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .visual-panel {
+      border-radius: 20px;
+      padding: 20px 16px 16px;
+      background:
+        radial-gradient(circle at top left, rgba(181,139,103,0.2), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(75,46,42,0.55), transparent 55%),
+        #30201c;
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-panel::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 18px;
+      border: 1px dashed rgba(245,237,228,0.28);
+      pointer-events: none;
+    }
+
+    .couple-silhouette {
+      position: relative;
+      margin: 12px auto 6px;
+      height: 150px;
+      max-width: 230px;
+    }
+
+    .silhouette-circle {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #fdf3e8, #d1a88a);
+      opacity: 0.8;
+    }
+
+    .silhouette-shape {
+      position: absolute;
+      inset: 30px 36px 12px;
+      background: linear-gradient(135deg, rgba(67,41,37,0.95), rgba(30,19,18,0.98));
+      clip-path: path("M 94 2 C 78 2 68 12 64 22 C 60 31 61 41 62 48 C 52 55 47 66 47 80 C 47 91 50 102 53 111 C 49 111 45 112 41 114 C 33 119 28 127 28 137 L 28 162 L 160 162 L 160 151 C 160 129 149 115 137 109 C 133 107 129 107 126 107 C 129 98 131 88 131 79 C 131 58 123 43 112 35 C 112 27 108 19 102 13 C 97 8 91 5 84 4 C 81 3 77 2 74 2 Z");
+      opacity: 0.96;
+    }
+
+    .silhouette-bouquet {
+      position: absolute;
+      bottom: 10px;
+      right: 26px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(245,237,228,0.9);
+      background: radial-gradient(circle at 20% 20%, #fdf7f2, #cfa58b);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .floating-leaf {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(245,237,228,0.4);
+    }
+
+    .floating-leaf.leaf-1 {
+      top: 10px;
+      left: -10px;
+      transform: rotate(-18deg);
+    }
+
+    .floating-leaf.leaf-2 {
+      bottom: -12px;
+      right: 8px;
+      transform: rotate(16deg);
+    }
+
+    .visual-panel small {
+      display: block;
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(245,237,228,0.85);
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .visual-panel p {
+      font-size: 0.86rem;
+      color: rgba(245,237,228,0.9);
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline {
+      border-left: 1px solid rgba(122,75,53,0.4);
+      padding-left: 14px;
+      margin-top: 6px;
+    }
+
+    .timeline-item {
+      margin-bottom: 10px;
+      position: relative;
+      padding-left: 8px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -17px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cocoa);
+    }
+
+    .timeline-label {
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .timeline-main {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px 18px;
+      margin-top: 6px;
+    }
+
+    .people-category {
+      margin-bottom: 8px;
+    }
+
+    .people-category-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .people-list {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(122,75,53,0.4);
+      background: rgba(255,255,255,0.9);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .chip.solid {
+      background: var(--espresso);
+      color: var(--cream);
+      border-color: rgba(0,0,0,0.3);
+    }
+
+    .rsvp-box {
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--espresso);
+      color: var(--cream);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary:hover {
+      background: #3a211e;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid rgba(122,75,53,0.4);
+      margin-top: 8px;
+    }
+
+    .note-box {
+      border-radius: 16px;
+      padding: 10px 12px;
+      background: rgba(245,237,228,0.9);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .two-col-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 4px 16px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-top: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-two,
+      .grid-two.reverse {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 30px 12px 24px;
+      }
+      .names {
+        font-size: 2rem;
+      }
+      section {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header id="top">
+      <div class="header-floral"></div>
+
+      <div class="logo-wrapper">
+        <span>G</span>
+        <span class="dot"></span>
+        <span>A</span>
+        <span class="dot"></span>
+        <span>07 · 03 · 26</span>
+      </div>
+
+      <div class="wedding-logo">
+        <!-- Replace src with your actual wedding logo file -->
+        <img src="your-logo.png" alt="Gem & Andrei Wedding Logo" />
+      </div>
+
+      <div class="names">
+        GEM CATHLENE <span class="and">&amp;</span> ANDREI IULIAN
+      </div>
+      <div class="tagline">
+        TWO HEARTS · ONE HOME
+      </div>
+
+      <div class="date-location">
+        <span>Saturday · March 7, 2026 · 2:30 p.m.</span>
+        <span>Saint Anthony De Padua Cathedral · Masbate City</span>
+        <span>Reception to follow at Baywalk Garden</span>
+      </div>
+
+      <!-- Optional floral divider image -->
+      <img src="floral-divider.png" alt="Floral divider" class="floral-divider" />
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="#details">Details</a></li>
+        <li><a href="#our-story">Our Story</a></li>
+        <li><a href="#entourage">Entourage</a></li>
+        <li><a href="#rsvp">RSVP</a></li>
+        <li><a href="#attire">Dress Code</a></li>
+        <li><a href="#gifts">Gifts</a></li>
+        <li><a href="#travel">Travel</a></li>
+        <li><a href="#notes">Reminders</a></li>
+      </ul>
+    </nav>
+
+    <!-- DETAILS -->
+    <section id="details">
+      <div class="grid-two">
+        <div>
+          <h2>Wedding Invitation</h2>
+          <p class="muted">Together with their families</p>
+          <p>
+            <strong>Gem Cathlene G. Rimorin</strong>, daughter of Gemma G. Rimorin and Basilio Y. Mijares,
+            and <strong>Andrei Iulian Radovici</strong>, son of Marinela Claudia Radovici and Mihai Radovici,
+            warmly invite you to share in the joy of their wedding celebration.
+          </p>
+          <p>
+            Join us as we promise a lifetime of love, trust, and partnership, surrounded by the people who have
+            walked with us, prayed for us, and believed in our story.
+          </p>
+
+          <h3>When &amp; where</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-label">Holy matrimony</div>
+              <div class="timeline-main">March 7, 2026 · 2:30 p.m.</div>
+              <div class="muted">Saint Anthony De Padua Cathedral · Masbate City</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-label">Reception</div>
+              <div class="timeline-main">Immediately after the ceremony</div>
+              <div class="muted">Baywalk Garden</div>
+            </div>
+          </div>
+
+          <p class="note-box">
+            Kindly arrive at least 30 minutes before the ceremony to allow time for seating and preparation.
+          </p>
+        </div>
+
+        <div class="visual-panel">
+          <small>Minimalist floral romance</small>
+          <div class="couple-silhouette">
+            <div class="silhouette-circle"></div>
+            <div class="silhouette-shape"></div>
+            <div class="silhouette-bouquet">
+              G ♥ A
+            </div>
+          </div>
+          <div class="floating-leaf leaf-1"></div>
+          <div class="floating-leaf leaf-2"></div>
+          <p>
+            A gentle blend of mocha, espresso, and cocoa tones, soft florals, and quiet elegance —
+            a warm gathering of Romanian–British and Filipino hearts, united in one celebration.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section id="our-story" class="alt">
+      <h2>Our Story</h2>
+      <p class="muted">
+        Before we found each other, we learned to stand on our own. Now, we are choosing to build a home in one another — wherever in the world that may be.
+      </p>
+
+      <div class="grid-two">
+        <!-- ANDREI -->
+        <div class="card-soft">
+          <div class="highlight-pill">From Andrei</div>
+
+          <h3>Before Gem</h3>
+          <p>
+            I’m Andrei — before Gem, I felt like a wanderer, always moving and searching for where I belonged.
+            I realized I don’t have a favorite place; I have a favorite person. Wherever Gem is, that becomes my home.
+          </p>
+          <p>
+            Gem is kind, patient, and genuinely caring. She brings peace and balance into my life and helps me become
+            the man I know I can be. Together, we are building our future step by step.
+          </p>
+
+          <h3>How I see and love Gem</h3>
+          <p>
+            I love Gem for her loyalty, her kindness, and the way she believes in us.
+            I admire how sincerely she loves me and how willing she is to walk beside me anywhere in the world for the future of our family.
+          </p>
+          <p>
+            With Gem, I feel fearless — like we can overcome any challenge together. Our relationship grew stronger through distance and life’s tests, and that makes our bond even more meaningful.
+          </p>
+
+          <h3>My heart as I marry Gem</h3>
+          <p>
+            Marrying Gem feels like finding peace after a long journey. Life with her feels like an adventure,
+            and I’m excited for everything ahead of us — a Romanian‑British and Filipino couple with the world open in front of us.
+            For me, this is just the beginning of our journey.
+          </p>
+        </div>
+
+        <!-- GEM -->
+        <div class="card-soft">
+          <div class="highlight-pill">From Gem</div>
+
+          <h3>Before Andrei</h3>
+          <p>
+            I’m Gem — before Andrei, I learned how to stand strong and take care of myself.
+            I was used to being independent and holding everything together on my own.
+            With him, I realized I don’t always have to be strong.
+          </p>
+          <p>
+            Andrei is my safe place. His love allows me to rest, trust, and feel secure.
+            Because of him, I’ve stepped into my soft era — not because I am weak, but because I finally feel safe.
+          </p>
+
+          <h3>How I see and love Andrei</h3>
+          <p>
+            I see Andrei as my hero. His love brought light into my life and helped heal my past pain.
+            With him, I feel safe, valued, and understood — he is my comfort, my strength, and my happiness.
+          </p>
+          <p>
+            Loving Andrei feels natural, gentle, and full of hope. He is not only the love of my life,
+            but also my best friend and my greatest blessing.
+          </p>
+
+          <h3>My heart as I marry Andrei</h3>
+          <p>
+            Marrying Andrei means choosing a lifetime of love, trust, and partnership.
+            He is the person I want to build my future with, grounded in commitment, respect, and shared growth.
+            With him, I see a peaceful and stable life — facing challenges together and celebrating every joy side by side.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTOURAGE -->
+    <section id="entourage">
+      <h2>Principal Sponsors &amp; Entourage</h2>
+
+      <div class="people-grid">
+        <div class="card-soft">
+          <div class="people-category-title">Godparents</div>
+          <div class="people-list">
+            Mr. James Michael Pickens<br />
+            Mrs. Zosima A. Pickens<br />
+            Mr. Elvis C. Delavin<br />
+            Mrs. Gemma S. Delavin<br />
+            Mr. Reymart B. Briol<br />
+            Mrs. Marinelle C. Briol<br />
+            Engr. Benjie Garcia<br />
+            Dr. Marissa B. Garcia
+          </div>
+        </div>
+        <div class="card-soft">
+          <div class="people-category-title">Godparents (cont.)</div>
+          <div class="people-list">
+            Mr. Frederick G. Ramos<br />
+            Mrs. Aimee C. Aguilar<br />
+            Mr. Edmundo C. Escape, Jr.<br />
+            Mrs. Rosa O. Cantuba<br />
+            Mr. Antonio Vargas<br />
+            Mrs. Portia R. Bantayan<br />
+            Mr. Noel A. Hibo<br />
+            Dr. Sharon C. Luzong
+          </div>
+        </div>
+        <div class="card-soft">
+          <div class="people-category-title">Secondary sponsors</div>
+          <div class="people-list">
+            <strong>Candle:</strong> Mrs. Josie A. Espiloy &amp; Mr. Christian Philip A. Espiloy<br />
+            <strong>Veil:</strong> Mrs. Febie Rose T. Basas &amp; Mr. Niel Christian T. Basas<br />
+            <strong>Cord:</strong> Mrs. Maria Cristina S. Cernal &amp; Mr. Jay Kenneth B. Cernal
+          </div>
+        </div>
+      </div>
+
+      <h3>Entourage</h3>
+      <div class="people-grid">
+        <div class="card-soft">
+          <div class="people-category-title">Best man</div>
+          <div class="people-list">
+            Mr. Clyde Taschimar G. Rimorin
+          </div>
+        </div>
+        <div class="card-soft">
+          <div class="people-category-title">Maid of honor</div>
+          <div class="people-list">
+            Ms. Analyn C. Burdeos
+          </div>
+        </div>
+      </div>
+
+      <div class="people-grid" style="margin-top:10px;">
+        <div class="card-soft">
+          <div class="people-category-title">Groomsmen</div>
+          <div class="people-list">
+            Mr. John Dennis G. Pimentel<br />
+            Mr. Ricky G. Ramos<br />
+            Mr. Adrian Ramos<br />
+            Mr. Ronniex M. Sampaga<br />
+            Mr. James Christian A. Basas<br />
+            Mr. Melvin Sumayod
+          </div>
+        </div>
+        <div class="card-soft">
+          <div class="people-category-title">Bridesmaids</div>
+          <div class="people-list">
+            Ms. Aprilyn B. Aligada<br />
+            Ms. Jessa Shanelle E. Bolano<br />
+            Ms. Liza R. Cledera<br />
+            Ms. Jenina C. Badilla<br />
+            Ms. Jency B. Altiche<br />
+            Ms. Virginia B. Catalina
+          </div>
+        </div>
+      </div>
+
+      <h3>Little entourage</h3>
+      <div class="two-col-list">
+        <div class="card-soft">
+          <div class="people-category-title">Bearers</div>
+          <div class="people-list">
+            Ring Bearer: Dimitri Vane Alistairr R. Nainggi<br />
+            Bible Bearer: Jham Neymar G. Diano<br />
+            Coin Bearer: Jude Martin G. San Jose<br />
+            Banner Bearer: Bishriel Margauxxe G. Villamor
+          </div>
+        </div>
+        <div class="card-soft">
+          <div class="people-category-title">Flower girls</div>
+          <div class="people-list">
+            Mary Grace Mijares<br />
+            Russel Dhine G. Padlan<br />
+            Moriah Zhavia G. Padlan
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP + GUEST LIST -->
+    <section id="rsvp">
+      <h2>RSVP</h2>
+      <div class="rsvp-box">
+        <p>
+          Your presence means so much to us. To help us prepare with care, please confirm your attendance
+          on or before <strong>February 7, 2026</strong>.
+        </p>
+        <a class="btn btn-primary" href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" rel="noopener noreferrer">
+          RSVP Online
+        </a>
+        <button class="btn btn-ghost" type="button" onclick="window.location.href='#attire'">
+          View dress code
+        </button>
+      </div>
+
+      <!-- Guest list & plus-ones moved near RSVP -->
+      <div class="note-box" style="margin-top:16px;">
+        <strong>Guest list &amp; plus‑ones</strong><br />
+        To keep our celebration intimate and comfortable, this invitation is specifically reserved for the guest(s) named.
+        Due to limited space, we kindly ask that additional companions or unlisted plus‑ones not be brought.
+      </div>
+    </section>
+
+    <!-- DRESS CODE WITH VISUALS -->
+    <section id="attire" class="alt">
+      <h2>Dress Code</h2>
+      <p class="muted">
+        Our celebration will be warm and elegant — inspired by shades of mocha, espresso, and cocoa, with soft florals and gentle shimmer.
+      </p>
+
+      <div class="grid-two reverse">
+        <div>
+          <h3>Principal sponsors</h3>
+          <div class="chips-row">
+            <span class="chip solid">Gentlemen</span>
+            <span class="chip">Cream suit &amp; pants</span>
+          </div>
+          <p class="muted">
+            Think light cream suit, crisp inner shirt, and polished shoes in tan or brown.
+          </p>
+
+          <div class="chips-row">
+            <span class="chip solid">Ladies</span>
+            <span class="chip">Champagne or dusty‑rose</span>
+          </div>
+          <p class="muted">
+            Long dresses in champagne or dusty‑rose, soft fabrics, subtle shimmer, and floral details are very welcome.
+          </p>
+
+          <h3>Guests</h3>
+          <p>
+            Formal or semi‑formal attire is requested, in neutral or warm tones that complement the palette.
+          </p>
+          <div class="chips-row">
+            <span class="chip solid">Gentlemen</span>
+            <span class="chip">Polo or long‑sleeve</span>
+          </div>
+          <p class="muted">
+            Collared polo or long‑sleeve shirt, dress pants, and closed shoes in brown, black, or tan.
+          </p>
+
+          <div class="chips-row">
+            <span class="chip solid">Ladies</span>
+            <span class="chip">Cocktail dress or long gown</span>
+          </div>
+          <p class="muted">
+            Cocktail or long dresses in earth tones, champagne, rose, or other soft neutrals. Flowy fabrics and gentle florals fit beautifully with our theme.
+          </p>
+
+          <p class="note-box">
+            We kindly encourage guests to avoid bright neon colors or casual slippers to maintain the intimate and elegant atmosphere of the day.
+          </p>
+        </div>
+
+        <!-- Visual outfit ideas -->
+        <div class="card-soft">
+          <div class="highlight-pill">Outfit inspiration</div>
+          <p>
+            Here are some visual ideas to help you plan your look. These are only guides — please feel free to choose what feels comfortable and respectful.
+          </p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+            <div>
+              <img src="attire-principal-ladies.jpg" alt="Champagne and dusty-rose dresses inspiration" style="width:100%;border-radius:14px;object-fit:cover;aspect-ratio:3/4;">
+            </div>
+            <div>
+              <img src="attire-principal-gents.jpg" alt="Cream suit inspiration for principal sponsors" style="width:100%;border-radius:14px;object-fit:cover;aspect-ratio:3/4;">
+            </div>
+            <div>
+              <img src="attire-guests-ladies.jpg" alt="Mocha and cocoa toned guest dresses" style="width:100%;border-radius:14px;object-fit:cover;aspect-ratio:3/4;">
+            </div>
+            <div>
+              <img src="attire-guests-gents.jpg" alt="Semi-formal menswear in earth tones" style="width:100%;border-radius:14px;object-fit:cover;aspect-ratio:3/4;">
+            </div>
+          </div>
+          <p class="muted" style="margin-top:8px;">
+            You may use these images as inspiration boards; feel free to send this section to your stylist or dressmaker.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIFTS -->
+    <section id="gifts">
+      <h2>Gifts &amp; Wishes</h2>
+      <p>
+        Your love, prayers, and presence on our special day are already the greatest gifts we could ever ask for.
+      </p>
+      <p>
+        If you wish to bless us further, you may share a gift in a way that feels comfortable to you — whether through a card, a heartfelt note, or a simple token of love.
+      </p>
+      <p class="note-box">
+        If we set up a registry or preferred options closer to the date, we will include the details here
+        or through a follow‑up message with this e‑invite.
+      </p>
+    </section>
+
+    <!-- TRAVEL & STAY -->
+    <section id="travel" class="alt">
+      <h2>Travel &amp; Stay</h2>
+      <p class="muted">
+        For our guests joining us from outside Masbate, here are some options to help you plan your trip comfortably.
+      </p>
+
+      <div class="grid-two">
+        <!-- Travel options -->
+        <div class="card-soft">
+          <div class="highlight-pill">Getting to Masbate City</div>
+
+          <h3>By plane</h3>
+          <p>
+            From Manila, you may take a direct flight to Masbate Airport (MBT), with an approximate travel time of around 1 hour and 30 minutes, depending on the airline schedule.[web:14][web:16]
+          </p>
+
+          <h3>By bus &amp; ferry</h3>
+          <p>
+            For guests who prefer land and sea travel, there are bus trips from Manila or Bicol that connect to ports with ferries bound for Masbate.[web:12][web:15][web:16]
+            Travel times vary, but overnight buses plus early‑morning ferries are common options.
+          </p>
+
+          <h3>Within Masbate City</h3>
+          <p>
+            Once in Masbate City, local transport such as tricycles are available for short trips between the airport, hotels, the cathedral, and Baywalk Garden.
+          </p>
+        </div>
+
+        <!-- Hotels and food -->
+        <div class="card-soft">
+          <div class="highlight-pill">Where to stay &amp; eat</div>
+
+          <h3>Suggested hotels</h3>
+          <p class="muted">
+            These are some options in or near Masbate City that guests commonly consider. Please check current rates and availability through booking sites.[web:17][web:20][web:28]
+          </p>
+          <ul style="font-size:0.9rem;margin-left:16px;">
+            <li>
+              Treasure Island Hotel – popular with travelers, with sea views, in or near Masbate City.[web:17][web:28]
+            </li>
+            <li>
+              Baywalk Garden Pension House or Baywalk‑area stays – near the baywalk area and close to the reception location.[web:17]
+            </li>
+            <li>
+              Asia Novo Boutique Hotel – a simple hotel option within the city.[web:28]
+            </li>
+          </ul>
+
+          <h3 style="margin-top:10px;">Restaurants &amp; cafes</h3>
+          <p class="muted">
+            For your stay, you may explore local cafes and restaurants in Masbate City.
+          </p>
+          <ul style="font-size:0.9rem;margin-left:16px;">
+            <li>
+              Patio Dada – a tranquil spot with local and international dishes in a relaxed setting.[web:18]
+            </li>
+            <li>
+              Port Zirtea’s Cafe – Filipino favorites in a cozy space with creative presentations.[web:18]
+            </li>
+            <li>
+              Other local cafes and restaurants around the city center and bay area offer Filipino and casual dining options for quick meals.[web:18][web:21][web:29]
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- REMINDERS -->
+    <section id="notes" class="alt">
+      <h2>Gentle Reminders</h2>
+
+      <h3>Kids policy</h3>
+      <p>
+        As much as we love little ones, we have thoughtfully chosen to make this an adult‑only gathering.
+        This allows us to keep the ceremony reverent and the reception relaxed for all our guests.
+      </p>
+      <p class="muted">
+        We truly appreciate your understanding and support, and we hope you can enjoy this evening as a time of rest and celebration.
+      </p>
+
+      <h3>Privacy note</h3>
+      <p>
+        This e‑invite is intended for the invited guest(s) only. We kindly ask that you avoid sharing the link publicly
+        on social media to help us keep the event details and guest list private.
+      </p>
+      <p class="muted">
+        You are very welcome to capture memories during the reception. For the ceremony, we gently encourage guests to be present in the moment and follow the guidance of our photo and video team.
+      </p>
+    </section>
+
+    <footer>
+      With love, Gem &amp; Andrei · March 7, 2026 · Masbate City
+    </footer>
+  </div>
+</body>
+</html>
